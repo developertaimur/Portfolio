@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.setAttribute("data-theme",localStorage.getItem("portfolio-theme")||"dark");</script>
+  <meta name="description" content="Case studies — Google Ads, Merchant Center, PPC & SEO projects by Muhammad Haris K.">
+  <title>Work — Case Studies | Muhammad Haris K.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css?v=20260715">
+  <link rel="stylesheet" href="css/variables.css?v=20260715">
+  <link rel="stylesheet" href="css/global.css?v=20260715">
+  <link rel="stylesheet" href="css/animations.css?v=20260715">
+  <link rel="stylesheet" href="css/utilities.css?v=20260715">
+  <link rel="stylesheet" href="css/theme.css?v=20260715">
+  <link rel="stylesheet" href="css/components/navbar.css?v=20260715">
+  <link rel="stylesheet" href="css/components/portfolio.css?v=20260715">
+  <link rel="stylesheet" href="css/components/footer.css?v=20260715">
+  <link rel="stylesheet" href="css/responsive.css?v=20260715">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <div class="cursor__label"></div>
+    <div class="cursor__preview"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div id="spotlight" class="spotlight" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header id="navbar" class="navbar is-scrolled">
+    <div class="container navbar__inner">
+      <a href="/" class="navbar__logo" aria-label="Muhammad Haris K. — Home">
+        <span class="navbar__logo-mark">MH</span>
+        <span>Muhammad Haris</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+        <a href="/#about" class="navbar__link">About</a>
+        <a href="/#services" class="navbar__link">Services</a>
+        <a href="/work" class="navbar__link is-active">Work</a>
+        <a href="/#testimonials" class="navbar__link">Reviews</a>
+        <a href="/#contact" class="navbar__link">Contact</a>
+      </nav>
+      <div class="navbar__actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme">
+          <div class="theme-toggle__track">
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </div>
+          <span class="theme-toggle__thumb"></span>
+        </button>
+        <a href="/#contact" class="btn btn--primary navbar__cta" data-magnetic data-cursor-label="Book">Book Call</a>
+        <button id="hamburger" class="navbar__hamburger" aria-label="Open menu" aria-expanded="false">
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <a href="/#about" class="mobile-menu__link">About</a>
+    <a href="/#services" class="mobile-menu__link">Services</a>
+    <a href="/work" class="mobile-menu__link">Work</a>
+    <a href="/#testimonials" class="mobile-menu__link">Reviews</a>
+    <a href="/#contact" class="mobile-menu__link">Contact</a>
+  </nav>
+
+  <div class="page-wrapper">
+    <main id="main">
+      <section class="portfolio section work-page" style="padding-top: calc(var(--nav-height, 80px) + var(--space-xl));">
+        <div class="container">
+          <div class="portfolio__header">
+            <span class="section__label" data-reveal>Portfolio</span>
+            <h1 class="section__title" data-reveal>All <span class="gradient-text">Projects</span></h1>
+            <p class="work-page__intro" data-reveal>Google Ads, Merchant Center, and PPC case studies with measurable results.</p>
+            <div class="portfolio__filters" data-reveal>
+              <button class="tag is-active" data-filter="all">All</button>
+              <button class="tag" data-filter="google-ads">Google Ads</button>
+              <button class="tag" data-filter="merchant-center">Merchant Center</button>
+            </div>
+          </div>
+          <div id="portfolio-showcase" class="portfolio__showcase"></div>
+        </div>
+      </section>
+
+      <div id="case-study-panel" class="case-study-panel" role="dialog" aria-modal="true" aria-label="Case study">
+        <div class="case-study-panel__scroll" data-lenis-prevent>
+          <div class="case-study-panel__topbar">
+            <button class="case-study-panel__close" aria-label="Close case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Back
+            </button>
+            <span class="case-study-panel__progress"></span>
+          </div>
+          <div class="case-study-panel__hero"></div>
+          <div class="case-study-panel__content"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__cta-text"><a href="/#contact">Let's talk</a></p>
+        <div class="footer__bottom">
+          <p class="footer__copyright">© 2026 Muhammad Haris K. All rights reserved.</p>
+          <a href="/" class="footer__link">Back to Home</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/vendor/gsap.min.js?v=20260715"></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=20260715"></script>
+  <script src="js/vendor/lenis.min.js?v=20260715"></script>
+  <script src="js/vendor/vanilla-tilt.min.js?v=20260715"></script>
+  <script src="js/utils.js?v=20260715"></script>
+  <script src="js/theme.js?v=20260715"></script>
+  <script src="js/loader.js?v=20260715"></script>
+  <script src="js/cursor.js?v=20260715"></script>
+  <script src="js/lenis.js?v=20260715"></script>
+  <script src="js/gsap.js?v=20260715"></script>
+  <script src="js/navbar.js?v=20260715"></script>
+  <script src="js/portfolio-data.js?v=20260715"></script>
+  <script src="js/portfolio.js?v=20260715"></script>
+  <script src="js/main.js?v=20260715"></script>
+</body>
+</html>

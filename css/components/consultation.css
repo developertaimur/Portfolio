@@ -1,0 +1,346 @@
+/* ==========================================================================
+   CONSULTATION — Luxury CTA with floating shapes
+   ========================================================================== */
+
+.consultation {
+  position: relative;
+  overflow: hidden;
+}
+
+.consultation__card {
+  position: relative;
+  padding: var(--space-2xl) var(--space-xl);
+  border-radius: var(--radius-xl);
+  background: var(--card-solid);
+  border: 1px solid var(--color-border);
+  text-align: center;
+  overflow: hidden;
+}
+
+.consultation__shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.consultation__shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.consultation__shape--1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -50px;
+  background: var(--color-accent);
+  animation: float 8s ease-in-out infinite;
+}
+
+.consultation__shape--2 {
+  width: 200px;
+  height: 200px;
+  bottom: -60px;
+  right: -30px;
+  background: var(--color-accent-secondary);
+  animation: float-reverse 10s ease-in-out infinite;
+}
+
+.consultation__shape--3 {
+  width: 120px;
+  height: 120px;
+  top: 50%;
+  right: 15%;
+  background: var(--color-gradient-start);
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.consultation__content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.consultation__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: var(--space-md);
+}
+
+.consultation__price-amount {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.consultation__price-period {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.consultation__details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.consultation__detail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.consultation__detail svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent);
+}
+
+.consultation__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-sm);
+}
+
+.consultation__desc {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+/* Contact cards */
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.contact-card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  text-align: center;
+  transition: border-color var(--duration-fast) ease,
+              transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.contact-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+
+.contact-card__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+}
+
+.contact-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-card__label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+
+.contact-card__value {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.contact-card__copy {
+  margin-top: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.contact-card__copy:hover {
+  opacity: 0.7;
+}
+
+.contact-card__copy.is-copied {
+  color: var(--color-gradient-start);
+}
+
+/* --------------------------------------------------------------------------
+   Contact form
+   -------------------------------------------------------------------------- */
+.contact-form-wrap {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  background: var(--card-solid);
+  border: 1px solid var(--color-border);
+}
+
+.contact-form__header {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto var(--space-lg);
+}
+
+.contact-form__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0.35rem 0 0.65rem;
+  color: var(--color-text);
+}
+
+.contact-form__desc {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.contact-form {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-form__field label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.contact-form__field input,
+.contact-form__field textarea {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  transition: border-color var(--duration-fast) ease,
+              box-shadow var(--duration-fast) ease;
+}
+
+.contact-form__field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+
+.contact-form__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: 0.25rem;
+}
+
+.contact-form__submit.is-loading {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.contact-form__status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  min-height: 1.25em;
+}
+
+.contact-form__status.is-pending {
+  color: var(--color-text-muted);
+}
+
+.contact-form__status.is-success {
+  color: var(--color-accent);
+}
+
+.contact-form__status.is-error {
+  color: #e75a5a;
+}
+
+@media (max-width: 768px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation__card {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .contact-form-wrap {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
+}

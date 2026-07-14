@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Dependencies / tooling
+node_modules/
+.npm/
+package-lock.json
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Local builds / temp
+dist/
+tmp/
+*.tmp

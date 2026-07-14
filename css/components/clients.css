@@ -1,0 +1,159 @@
+/* ==========================================================================
+   CLIENTS — International trust bar with logo marquee
+   ========================================================================== */
+
+.clients {
+  padding-block: var(--space-xl) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.clients__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.clients__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.clients__regions {
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+.clients__regions strong {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.clients-marquee {
+  padding-block: var(--space-md);
+  border-block: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.clients-marquee .marquee__content {
+  gap: 2rem;
+  animation-duration: 45s;
+}
+
+.clients-marquee:hover .marquee__content {
+  animation-play-state: paused;
+}
+
+.clients-marquee .marquee__item {
+  gap: 2rem;
+}
+
+/* Logo card — swap wordmark for <img src="assets/images/clients/..."> later */
+.client-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--card-solid);
+  text-decoration: none;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color var(--duration-fast) ease,
+              color var(--duration-fast) ease,
+              box-shadow var(--duration-normal) ease,
+              transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.client-logo:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-text);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.client-logo__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  transition: background var(--duration-fast) ease,
+              color var(--duration-fast) ease;
+}
+
+.client-logo:hover .client-logo__mark {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.client-logo__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.client-logo__meta {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  padding-left: 0.15rem;
+  border-left: 1px solid var(--color-border);
+  margin-left: 0.15rem;
+  padding-block: 0.2rem;
+}
+
+.client-logo:hover .client-logo__meta {
+  color: var(--color-accent);
+  border-color: var(--color-border-hover);
+}
+
+
+@media (max-width: 768px) {
+  .clients {
+    padding-block: var(--space-md);
+  }
+
+  .clients__header {
+    margin-bottom: var(--space-md);
+  }
+
+  .clients-marquee {
+    padding-block: var(--space-sm);
+  }
+}
+
+@media (max-width: 640px) {
+  .client-logo__meta {
+    display: none;
+  }
+
+  .client-logo__name {
+    font-size: var(--text-base);
+  }
+
+  .clients__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
