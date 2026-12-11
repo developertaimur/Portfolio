@@ -268,7 +268,7 @@
 
 .marquee {
   display: flex;
-  overflow: hidden;
+  width: max-content;
   user-select: none;
 }
 
@@ -276,8 +276,18 @@
   display: flex;
   align-items: center;
   gap: 3rem;
-  animation: marquee 30s linear infinite;
   flex-shrink: 0;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-section[data-marquee-dir="rtl"] .marquee__content,
+.clients-marquee .marquee__content {
+  animation: marquee 50s linear infinite reverse;
+}
+
+.marquee-section:hover .marquee__content,
+.clients-marquee:hover .marquee__content {
+  animation-play-state: paused;
 }
 
 .marquee__item {

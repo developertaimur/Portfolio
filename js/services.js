@@ -249,51 +249,9 @@ const Services = {
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
     });
 
-    if (!animate || Utils.prefersReducedMotion()) {
-      this.panel.innerHTML = this.panelMarkup(service);
-      this.bindPanelCta();
-      return;
-    }
-
-    if (this.isAnimating) {
-      gsap.killTweensOf(this.panel);
-    }
-
-    this.isAnimating = true;
-
-    gsap.to(this.panel, {
-      opacity: 0,
-      y: 16,
-      duration: 0.22,
-      ease: "power2.in",
-      onComplete: () => {
-        this.panel.innerHTML = this.panelMarkup(service);
-        this.bindPanelCta();
-
-        gsap.fromTo(
-          this.panel,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            ease: "power3.out",
-            onComplete: () => {
-              this.isAnimating = false;
-            },
-          }
-        );
-
-        gsap.from(".services__panel-inner > *", {
-          opacity: 0,
-          y: 12,
-          duration: 0.4,
-          stagger: 0.05,
-          ease: "power3.out",
-          delay: 0.05,
-        });
-      },
-    });
+    this.panel.innerHTML = this.panelMarkup(service);
+    this.bindPanelCta();
+    this.isAnimating = false;
   },
 
   bindPanelCta() {
@@ -376,43 +334,7 @@ const Services = {
   },
 
   initReveal() {
-    gsap.from(".services__nav-item", {
-      opacity: 0,
-      x: -24,
-      duration: 0.7,
-      stagger: 0.08,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: "#services-explorer",
-        start: "top 82%",
-        toggleActions: "play none none none",
-      },
-    });
-
-    gsap.from(".services__panel-wrap", {
-      opacity: 0,
-      x: 32,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: "#services-explorer",
-        start: "top 82%",
-        toggleActions: "play none none none",
-      },
-    });
-
-    gsap.from(".services__accordion-item", {
-      opacity: 0,
-      y: 20,
-      duration: 0.6,
-      stagger: 0.07,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: "#services-explorer",
-        start: "top 85%",
-        toggleActions: "play none none none",
-      },
-    });
+    /* Scroll reveals disabled — content stays visible */
   },
 };
 

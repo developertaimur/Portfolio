@@ -35,28 +35,8 @@
 }
 
 .navbar__logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 400;
-  letter-spacing: -0.02em;
   z-index: 2;
-}
-
-.navbar__logo-mark {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .navbar__nav {
@@ -192,15 +172,12 @@
 }
 
 .preloader__logo {
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  letter-spacing: -0.02em;
   overflow: hidden;
 }
 
-.preloader__logo-char {
-  display: inline-block;
-  transform: translateY(100%);
+.preloader__logo-img {
+  opacity: 0;
+  transform: translateY(12px);
 }
 
 .preloader__progress-wrap {

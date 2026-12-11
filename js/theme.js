@@ -12,8 +12,8 @@ const Theme = {
     this.toggle = Utils.$("#theme-toggle");
     const saved = localStorage.getItem(this.STORAGE_KEY);
 
-    /* Default dark — light only if user previously toggled */
-    document.documentElement.setAttribute("data-theme", saved || "dark");
+    /* Default light — preserves HarisMedia logo contrast on white navbar */
+    document.documentElement.setAttribute("data-theme", saved || "light");
 
     if (this.toggle) {
       this.toggle.addEventListener("click", (e) => this.switch(e));
@@ -21,7 +21,7 @@ const Theme = {
   },
 
   switch(e) {
-    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    const current = document.documentElement.getAttribute("data-theme") || "light";
     const next = current === "dark" ? "light" : "dark";
 
     /* Morphing clip-path transition */
@@ -44,7 +44,7 @@ const Theme = {
   },
 
   get current() {
-    return document.documentElement.getAttribute("data-theme") || "dark";
+    return document.documentElement.getAttribute("data-theme") || "light";
   },
 };
 

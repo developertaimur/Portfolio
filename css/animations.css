@@ -99,10 +99,10 @@
   animation: spin-slow 20s linear infinite;
 }
 
-/* Stagger children helper */
+/* Stagger children — visible by default (no GSAP hide) */
 [data-stagger] > * {
-  opacity: 0;
-  transform: translateY(30px);
+  opacity: 1;
+  transform: none;
 }
 
 /* Clip path reveal */

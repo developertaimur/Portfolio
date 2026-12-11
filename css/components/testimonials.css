@@ -52,8 +52,21 @@
 .reviews-row__track {
   display: flex;
   width: max-content;
-  /* Transform is driven per-frame by JS (scroll-velocity marquee) */
-  will-change: transform;
+  animation: reviews-marquee 55s linear infinite;
+}
+
+.reviews-row--left .reviews-row__track {
+  animation-direction: reverse;
+  animation-duration: 65s;
+}
+
+.reviews-row:hover .reviews-row__track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .reviews-row__content {

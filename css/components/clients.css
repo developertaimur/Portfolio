@@ -44,11 +44,6 @@
 
 .clients-marquee .marquee__content {
   gap: 2rem;
-  animation-duration: 45s;
-}
-
-.clients-marquee:hover .marquee__content {
-  animation-play-state: paused;
 }
 
 .clients-marquee .marquee__item {

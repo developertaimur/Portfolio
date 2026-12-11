@@ -22,8 +22,6 @@ const Portfolio = {
     this.renderShowcase();
     this.initFilters();
     this.initCaseStudyLinks();
-    this.initImageTilt();
-    this.initScrollReveals();
     this.initPanel();
   },
 
@@ -45,7 +43,7 @@ const Portfolio = {
                data-category="${p.category}">
         <div class="project-showcase__media">
           <button class="project-showcase__image-wrap" type="button" data-open-case-study="${p.id}" data-tilt aria-label="View ${p.title} case study">
-            <img src="${p.image}" alt="${p.title} case study" loading="lazy">
+            <img src="${p.image}" alt="${p.title} case study" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">
           </button>
         </div>
         <div class="project-showcase__content">
@@ -107,29 +105,11 @@ const Portfolio = {
 
         const items = Utils.$$(".project-showcase", this.list);
 
-        items.forEach((item, i) => {
+        items.forEach((item) => {
           const show = filter === "all" || item.dataset.category === filter;
-
-          if (show) {
-            item.classList.remove("is-hidden");
-            gsap.fromTo(
-              item,
-              { opacity: 0, y: 40 },
-              { opacity: 1, y: 0, duration: 0.6, delay: i * 0.08, ease: "power3.out" }
-            );
-          } else {
-            gsap.to(item, {
-              opacity: 0,
-              y: -20,
-              duration: 0.3,
-              ease: "power2.in",
-              onComplete: () => {
-                item.classList.add("is-hidden");
-                item.style.opacity = "";
-                item.style.transform = "";
-              },
-            });
-          }
+          item.classList.toggle("is-hidden", !show);
+          item.style.opacity = "";
+          item.style.transform = "";
         });
       });
     });
@@ -141,91 +121,6 @@ const Portfolio = {
       if (!btn) return;
       const project = this.allProjects.find((p) => p.id === btn.dataset.openCaseStudy);
       if (project) this.openPanel(project);
-    });
-  },
-
-  initImageTilt() {
-    if (Utils.isTouchDevice() || typeof VanillaTilt === "undefined") return;
-
-    Utils.$$("[data-tilt]", this.list).forEach((el) => {
-      VanillaTilt.init(el, {
-        max: 6,
-        speed: 400,
-        glare: false,
-        scale: 1.02,
-      });
-    });
-  },
-
-  initScrollReveals() {
-    if (Utils.prefersReducedMotion()) return;
-
-    Utils.$$(".project-showcase", this.list).forEach((item) => {
-      const isReverse = item.classList.contains("project-showcase--reverse");
-      const imageWrap = Utils.$(".project-showcase__image-wrap", item);
-      const img = Utils.$("img", item);
-      const contentEls = Utils.$$(
-        ".project-showcase__index, .project-showcase__title, .project-showcase__desc, .project-showcase__metrics, .project-showcase__link",
-        item
-      );
-
-      if (imageWrap) {
-        gsap.fromTo(
-          imageWrap,
-          { clipPath: isReverse ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" },
-          {
-            clipPath: "inset(0 0% 0 0%)",
-            duration: 1.2,
-            ease: "power4.inOut",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 80%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      }
-
-      if (img) {
-        gsap.fromTo(
-          img,
-          { scale: 1.2 },
-          {
-            scale: 1.08,
-            duration: 1.4,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 80%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-
-        gsap.to(img, {
-          yPercent: 8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: item,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-
-      gsap.from(contentEls, {
-        opacity: 0,
-        x: isReverse ? -40 : 40,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: item,
-          start: "top 75%",
-          toggleActions: "play none none none",
-        },
-      });
     });
   },
 
@@ -253,17 +148,6 @@ const Portfolio = {
 
     if (!scroll || !hero || !content) return;
 
-    const visitBtn = project.clientUrl
-      ? `<a href="${project.clientUrl}" class="case-study-panel__btn-visit" target="_blank" rel="noopener noreferrer">
-          Visit Client Website
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-        </a>`
-      : "";
-
     hero.innerHTML = `
       <div class="case-study-panel__hero-text">
         <span class="case-study-panel__hero-label">Case Study</span>
@@ -274,17 +158,15 @@ const Portfolio = {
         <div class="case-study-panel__hero-tags">
           ${project.tags.map((t) => `<span class="case-study-panel__tag">${t}</span>`).join("")}
         </div>
-        ${visitBtn}
       </div>
       <div class="case-study-panel__hero-media">
-        <img src="${project.image}" alt="${project.title}" loading="lazy">
+        <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none'">
       </div>
     `;
 
     const metaHtml =
-      project.client || project.industry || project.duration || project.services
+      project.industry || project.duration || project.services
         ? `<div class="case-study-panel__meta" data-panel-block>
-        ${project.client ? `<div class="case-study-panel__meta-card"><span>Client</span><strong>${project.client}</strong></div>` : ""}
         ${project.industry ? `<div class="case-study-panel__meta-card"><span>Industry</span><strong>${project.industry}</strong></div>` : ""}
         ${project.duration ? `<div class="case-study-panel__meta-card"><span>Duration</span><strong>${project.duration}</strong></div>` : ""}
         ${project.services ? `<div class="case-study-panel__meta-card"><span>Services</span><strong>${project.services}</strong></div>` : ""}
@@ -354,7 +236,7 @@ const Portfolio = {
         </div>
         <p class="case-study-panel__section-desc">${s.description}</p>
         <figure class="case-study-panel__screenshot">
-          <img src="${s.screenshot}" alt="${s.title} screenshot" loading="lazy">
+          <img src="${s.screenshot}" alt="${s.title} screenshot" loading="lazy" decoding="async" onerror="this.closest('figure')?.remove()">
         </figure>
         ${
           s.metrics?.length
@@ -435,28 +317,8 @@ const Portfolio = {
     if (progress) progress.textContent = project.title;
 
     this.panel.classList.add("is-open");
-    SmoothScroll.lenis?.stop();
     Utils.lockScroll();
     scroll.scrollTop = 0;
-
-    const tl = gsap.timeline();
-    tl.fromTo(this.panel, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
-    tl.from(
-      Utils.$(".case-study-panel__hero-text", hero),
-      { opacity: 0, x: -40, duration: 0.8, ease: "power3.out" },
-      "-=0.1"
-    );
-    tl.fromTo(
-      Utils.$(".case-study-panel__hero-media", hero),
-      { clipPath: "inset(0 0 0 100%)" },
-      { clipPath: "inset(0 0 0 0%)", duration: 1, ease: "power4.inOut" },
-      "-=0.6"
-    );
-    tl.from(
-      Utils.$$("[data-panel-block]", content),
-      { opacity: 0, y: 28, duration: 0.55, stagger: 0.06, ease: "power3.out" },
-      "-=0.45"
-    );
 
     Utils.$$(".case-study-panel__screenshot img", content).forEach((img) => {
       img.addEventListener("click", () => window.open(img.src, "_blank", "noopener"));
@@ -484,18 +346,9 @@ const Portfolio = {
   closePanel() {
     if (!this.panel) return;
     const scroll = Utils.$(".case-study-panel__scroll", this.panel);
-
-    gsap.to(this.panel, {
-      opacity: 0,
-      duration: 0.35,
-      ease: "power2.in",
-      onComplete: () => {
-        this.panel.classList.remove("is-open");
-        Utils.unlockScroll();
-        SmoothScroll.lenis?.start();
-        if (scroll) scroll.scrollTop = 0;
-      },
-    });
+    this.panel.classList.remove("is-open");
+    Utils.unlockScroll();
+    if (scroll) scroll.scrollTop = 0;
   },
 };
 

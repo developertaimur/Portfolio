@@ -146,7 +146,8 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .marquee__content {
+  .marquee__content,
+  .reviews-row__track {
     animation: none;
   }
 

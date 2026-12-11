@@ -116,6 +116,11 @@ body.custom-cursor-active button {
 }
 
 /* Mouse spotlight — positioned at top/left 0 and moved via GPU transform */
+.cursor,
+.spotlight {
+  display: none !important;
+}
+
 .spotlight {
   position: fixed;
   top: 0;
@@ -378,20 +383,12 @@ body.custom-cursor-active button {
   z-index: 2;
 }
 
-/* Reveal animation initial state */
-.reveal-up {
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-40px);
-}
-
+/* Reveal helpers — visible by default (GSAP reveals disabled) */
+.reveal-up,
+.reveal-left,
 .reveal-right {
-  opacity: 0;
-  transform: translateX(40px);
+  opacity: 1;
+  transform: none;
 }
 
 /* Line decoration */

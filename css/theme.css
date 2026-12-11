@@ -78,6 +78,45 @@
   clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
 }
 
+/* ==========================================================================
+   BRAND LOGO — Light / dark variants (no filters, one visible at a time)
+   Light theme → dark "Haris" wordmark
+   Dark theme  → white "Haris" wordmark
+   ========================================================================== */
+
+.brand-logo {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  line-height: 0;
+}
+
+.brand-logo__img {
+  grid-area: 1 / 1;
+  display: none;
+  width: 175px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Light backgrounds */
+html:not([data-theme="dark"]) .brand-logo__img--light,
+[data-theme="light"] .brand-logo__img--light {
+  display: block;
+}
+
+/* Dark backgrounds */
+[data-theme="dark"] .brand-logo__img--dark {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .brand-logo__img {
+    width: 145px;
+  }
+}
+
 /* Smooth color transitions on theme change */
 body,
 .navbar,

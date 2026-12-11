@@ -62,6 +62,40 @@
   margin-bottom: var(--space-lg);
 }
 
+/* Event photograph — secondary proof under About grid (portrait stays primary) */
+.about__event {
+  margin: var(--space-xl) auto 0;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+}
+
+.about__event-link {
+  display: block;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.about__event-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.about__event-caption {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
 /* Timeline */
 .about__timeline {
   margin-top: var(--space-xl);
@@ -378,6 +412,15 @@
 
   .about__timeline {
     margin-top: var(--space-lg);
+  }
+
+  .about__event {
+    margin-top: var(--space-lg);
+    max-width: 100%;
+  }
+
+  .about__event-image {
+    border-radius: 10px;
   }
 
   .about__timeline-item {

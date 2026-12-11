@@ -72,13 +72,14 @@
   --color-text-muted: rgba(244, 244, 245, 0.55);
   --color-text-subtle: rgba(244, 244, 245, 0.35);
 
-  --color-accent: #2dd4bf;
-  --color-accent-secondary: #38bdf8;
-  --color-accent-glow: rgba(45, 212, 191, 0.35);
-  --color-accent-muted: rgba(45, 212, 191, 0.15);
+  /* Brand cyan — matched to HarisMedia turquoise logo */
+  --color-accent: #1CD4F7;
+  --color-accent-secondary: #499CA8;
+  --color-accent-glow: rgba(28, 212, 247, 0.35);
+  --color-accent-muted: rgba(28, 212, 247, 0.15);
 
-  --color-gradient-start: #0d9488;
-  --color-gradient-end: #0284c7;
+  --color-gradient-start: #1CD4F7;
+  --color-gradient-end: #499CA8;
 
   --glass-bg: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -93,7 +94,7 @@
 
   --noise-opacity: 0.04;
   --cursor-blend: difference;
-  --spotlight-color: rgba(45, 212, 191, 0.08);
+  --spotlight-color: rgba(28, 212, 247, 0.08);
 }
 
 /* --------------------------------------------------------------------------
@@ -111,13 +112,14 @@
   --color-text-muted: rgba(15, 23, 42, 0.6);
   --color-text-subtle: rgba(15, 23, 42, 0.4);
 
-  --color-accent: #0d9488;
-  --color-accent-secondary: #0369a1;
-  --color-accent-glow: rgba(13, 148, 136, 0.25);
-  --color-accent-muted: rgba(13, 148, 136, 0.1);
+  /* Same brand cyan; muted teal secondary for contrast on white */
+  --color-accent: #1CD4F7;
+  --color-accent-secondary: #499CA8;
+  --color-accent-glow: rgba(28, 212, 247, 0.28);
+  --color-accent-muted: rgba(28, 212, 247, 0.12);
 
-  --color-gradient-start: #0d9488;
-  --color-gradient-end: #0369a1;
+  --color-gradient-start: #1CD4F7;
+  --color-gradient-end: #499CA8;
 
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(0, 0, 0, 0.06);
@@ -131,5 +133,5 @@
 
   --noise-opacity: 0.03;
   --cursor-blend: normal;
-  --spotlight-color: rgba(13, 148, 136, 0.06);
+  --spotlight-color: rgba(28, 212, 247, 0.07);
 }

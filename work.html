@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>document.documentElement.setAttribute("data-theme",localStorage.getItem("portfolio-theme")||"dark");</script>
+  <script>document.documentElement.setAttribute("data-theme",localStorage.getItem("portfolio-theme")||"light");</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon-48.png">
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <meta name="description" content="Case studies — Google Ads, Merchant Center, PPC & SEO projects by Muhammad Haris K.">
   <title>Work — Case Studies | Muhammad Haris K.</title>
 
@@ -11,16 +15,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/reset.css?v=20260715">
-  <link rel="stylesheet" href="css/variables.css?v=20260715">
-  <link rel="stylesheet" href="css/global.css?v=20260715">
-  <link rel="stylesheet" href="css/animations.css?v=20260715">
-  <link rel="stylesheet" href="css/utilities.css?v=20260715">
-  <link rel="stylesheet" href="css/theme.css?v=20260715">
-  <link rel="stylesheet" href="css/components/navbar.css?v=20260715">
-  <link rel="stylesheet" href="css/components/portfolio.css?v=20260715">
-  <link rel="stylesheet" href="css/components/footer.css?v=20260715">
-  <link rel="stylesheet" href="css/responsive.css?v=20260715">
+  <link rel="stylesheet" href="css/reset.css?v=20261210g">
+  <link rel="stylesheet" href="css/variables.css?v=20261210j">
+  <link rel="stylesheet" href="css/global.css?v=20261210g">
+  <link rel="stylesheet" href="css/animations.css?v=20261210g">
+  <link rel="stylesheet" href="css/utilities.css?v=20261210g">
+  <link rel="stylesheet" href="css/theme.css?v=20261210g">
+  <link rel="stylesheet" href="css/components/navbar.css?v=20261210g">
+  <link rel="stylesheet" href="css/components/portfolio.css?v=20261210i">
+  <link rel="stylesheet" href="css/components/footer.css?v=20261210g">
+  <link rel="stylesheet" href="css/responsive.css?v=20261210g">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -37,9 +41,9 @@
 
   <header id="navbar" class="navbar is-scrolled">
     <div class="container navbar__inner">
-      <a href="/" class="navbar__logo" aria-label="Muhammad Haris K. — Home">
-        <span class="navbar__logo-mark">MH</span>
-        <span>Muhammad Haris</span>
+      <a href="/" class="navbar__logo brand-logo" aria-label="HarisMedia — Home">
+        <img class="brand-logo__img brand-logo__img--light" src="assets/logo/harismedia-logo-light.png?v=20261210k" alt="HarisMedia" width="175" height="58" decoding="async">
+        <img class="brand-logo__img brand-logo__img--dark" src="assets/logo/harismedia-logo-dark.png?v=20261210k" alt="" aria-hidden="true" width="175" height="58" decoding="async">
       </a>
       <nav class="navbar__nav" aria-label="Main navigation">
         <a href="/#about" class="navbar__link">About</a>
@@ -111,6 +115,10 @@
       <div class="container">
         <p class="footer__cta-text"><a href="/#contact">Let's talk</a></p>
         <div class="footer__bottom">
+          <a href="/" class="footer__logo footer__logo--compact brand-logo" aria-label="HarisMedia — Home">
+            <img class="brand-logo__img brand-logo__img--light" src="assets/logo/harismedia-logo-light.png?v=20261210k" alt="HarisMedia" width="175" height="58" decoding="async">
+            <img class="brand-logo__img brand-logo__img--dark" src="assets/logo/harismedia-logo-dark.png?v=20261210k" alt="" aria-hidden="true" width="175" height="58" decoding="async">
+          </a>
           <p class="footer__copyright">© 2026 Muhammad Haris K. All rights reserved.</p>
           <a href="/" class="footer__link">Back to Home</a>
         </div>
@@ -118,19 +126,19 @@
     </footer>
   </div>
 
-  <script src="js/vendor/gsap.min.js?v=20260715"></script>
-  <script src="js/vendor/ScrollTrigger.min.js?v=20260715"></script>
-  <script src="js/vendor/lenis.min.js?v=20260715"></script>
-  <script src="js/vendor/vanilla-tilt.min.js?v=20260715"></script>
-  <script src="js/utils.js?v=20260715"></script>
-  <script src="js/theme.js?v=20260715"></script>
-  <script src="js/loader.js?v=20260715"></script>
-  <script src="js/cursor.js?v=20260715"></script>
-  <script src="js/lenis.js?v=20260715"></script>
-  <script src="js/gsap.js?v=20260715"></script>
-  <script src="js/navbar.js?v=20260715"></script>
-  <script src="js/portfolio-data.js?v=20260715"></script>
-  <script src="js/portfolio.js?v=20260715"></script>
-  <script src="js/main.js?v=20260715"></script>
+  <script src="js/vendor/gsap.min.js?v=20261210g"></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=20261210g"></script>
+  <script src="js/vendor/lenis.min.js?v=20261210g"></script>
+  <script src="js/vendor/vanilla-tilt.min.js?v=20261210g"></script>
+  <script src="js/utils.js?v=20261210g"></script>
+  <script src="js/theme.js?v=20261210g"></script>
+  <script src="js/loader.js?v=20261210g"></script>
+  <script src="js/cursor.js?v=20261210g"></script>
+  <script src="js/lenis.js?v=20261210g"></script>
+  <script src="js/gsap.js?v=20261210g"></script>
+  <script src="js/navbar.js?v=20261210g"></script>
+  <script src="js/portfolio-data.js?v=20261210i"></script>
+  <script src="js/portfolio.js?v=20261210i"></script>
+  <script src="js/main.js?v=20261210g"></script>
 </body>
 </html>

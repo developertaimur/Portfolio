@@ -157,47 +157,8 @@ const Contact = {
     if (type === "pending") el.classList.add("is-pending");
   },
 
-  /** Section reveal */
-  initReveal() {
-    if (typeof gsap === "undefined") return;
-
-    gsap.from(".consultation__card", {
-      opacity: 0,
-      y: 50,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".consultation",
-        start: "top 80%",
-        toggleActions: "play none none none",
-      },
-    });
-
-    gsap.from(".contact-form-wrap", {
-      opacity: 0,
-      y: 40,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".contact-form-wrap",
-        start: "top 85%",
-        toggleActions: "play none none none",
-      },
-    });
-
-    gsap.from(".contact-card", {
-      opacity: 0,
-      y: 30,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".contact-cards",
-        start: "top 85%",
-        toggleActions: "play none none none",
-      },
-    });
-  },
+  /** Section reveal — disabled for calm load */
+  initReveal() {},
 };
 
 window.Contact = Contact;
