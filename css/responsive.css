@@ -32,12 +32,24 @@
     --space-2xl: 3.5rem;
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .page-wrapper,
+  .container {
+    max-width: 100%;
+  }
+
   .btn {
     padding: 0.85rem 1.5rem;
   }
 
   .section__title {
     font-size: var(--text-2xl);
+    overflow-wrap: anywhere;
   }
 
   .section__subtitle {
@@ -66,14 +78,42 @@
 
   .hero__stats {
     gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .hero__stat {
+    min-width: 0;
+    flex: 1 1 40%;
   }
 
   .marquee-section {
     padding-block: var(--space-md);
+    overflow: hidden;
   }
 
   .marquee__text {
     font-size: var(--text-lg);
+  }
+
+  .clients-marquee,
+  .reviews-marquee {
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .testimonial-card {
+    width: min(300px, 82vw);
+    padding: var(--space-md);
+  }
+
+  .consultation__card {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .consultation__shape--1,
+  .consultation__shape--2,
+  .consultation__shape--3 {
+    opacity: 0.08;
   }
 
   /* Tight About → Why Me junction on mobile */
@@ -91,6 +131,10 @@
 
   .social-dock {
     display: none;
+  }
+
+  .footer__grid {
+    gap: var(--space-lg);
   }
 }
 
@@ -125,6 +169,23 @@
 
   .section__title br {
     display: none;
+  }
+
+  .testimonial-card {
+    width: min(280px, 88vw);
+  }
+
+  .client-logo__name {
+    font-size: var(--text-xs);
+  }
+
+  .contact-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-form__submit {
+    width: 100%;
   }
 }
 

@@ -127,9 +127,13 @@ const Portfolio = {
   initPanel() {
     if (!this.panel) return;
 
-    Utils.$(".case-study-panel__close", this.panel)?.addEventListener("click", () =>
-      this.closePanel()
-    );
+    this.panel.addEventListener("click", (e) => {
+      const btn = e.target.closest(".case-study-panel__close");
+      if (btn) {
+        e.preventDefault();
+        this.closePanel();
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && this.panel.classList.contains("is-open")) {
@@ -226,18 +230,29 @@ const Portfolio = {
         </div>
       </div>`;
 
+    const seenShots = new Set();
     const sectionsHtml = (project.sections || [])
-      .map(
-        (s, i) => `
+      .map((s, i) => {
+        const shot = s.screenshot || project.image;
+        const showShot = shot && !seenShots.has(shot);
+        if (showShot) seenShots.add(shot);
+        const fallbackShot = !showShot && i === 0 && project.image ? project.image : null;
+        const imgSrc = showShot ? shot : fallbackShot;
+
+        return `
       <article class="case-study-panel__section" data-panel-block>
         <div class="case-study-panel__section-head">
           <span class="case-study-panel__section-num">${String(i + 1).padStart(2, "0")}</span>
           <h3 class="case-study-panel__section-title">${s.title}</h3>
         </div>
         <p class="case-study-panel__section-desc">${s.description}</p>
-        <figure class="case-study-panel__screenshot">
-          <img src="${s.screenshot}" alt="${s.title} screenshot" loading="lazy" decoding="async" onerror="this.closest('figure')?.remove()">
-        </figure>
+        ${
+          imgSrc
+            ? `<figure class="case-study-panel__screenshot">
+          <img src="${imgSrc}" alt="${s.title} screenshot" loading="lazy" decoding="async" onerror="this.closest('figure')?.remove()">
+        </figure>`
+            : ""
+        }
         ${
           s.metrics?.length
             ? `<div class="case-study-panel__section-metrics">
@@ -262,8 +277,8 @@ const Portfolio = {
             : ""
         }
       </article>
-    `
-      )
+    `;
+      })
       .join("");
 
     const resultHtml = project.resultSummary
@@ -317,8 +332,11 @@ const Portfolio = {
     if (progress) progress.textContent = project.title;
 
     this.panel.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     Utils.lockScroll();
     scroll.scrollTop = 0;
+    Utils.$(".case-study-panel__close", this.panel)?.focus({ preventScroll: true });
 
     Utils.$$(".case-study-panel__screenshot img", content).forEach((img) => {
       img.addEventListener("click", () => window.open(img.src, "_blank", "noopener"));
@@ -347,6 +365,8 @@ const Portfolio = {
     if (!this.panel) return;
     const scroll = Utils.$(".case-study-panel__scroll", this.panel);
     this.panel.classList.remove("is-open");
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
     Utils.unlockScroll();
     if (scroll) scroll.scrollTop = 0;
   },

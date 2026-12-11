@@ -355,14 +355,17 @@
     grid-template-columns: 1fr;
   }
 
+  /* Mobile/tablet: text first, portrait after */
+  .about__content {
+    order: 1;
+    padding-top: 0;
+  }
+
   .about__image-wrap {
+    order: 2;
     max-width: 320px;
     margin-inline: auto;
     aspect-ratio: 4 / 5;
-  }
-
-  .about__content {
-    padding-top: 0;
   }
 
   .about__skills-grid {
@@ -389,8 +392,7 @@
   }
 
   .about__image-wrap {
-    max-width: 220px;
-    aspect-ratio: 3 / 4;
+    display: none;
   }
 
   .about__image-accent {
